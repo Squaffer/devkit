@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy – DevKit Chrome Extension</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0f0f0f;
+      --surface: #181818;
+      --border: #2a2a2a;
+      --accent: #00e5a0;
+      --accent-dim: rgba(0, 229, 160, 0.08);
+      --text: #e8e8e8;
+      --muted: #888;
+      --mono: 'IBM Plex Mono', monospace;
+      --sans: 'IBM Plex Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 0 2rem;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: var(--mono);
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 500;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .meta {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .meta span::before {
+      content: '// ';
+      color: var(--accent);
+    }
+
+    /* Nav */
+    nav {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav .container {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    /* Summary bar */
+    .summary {
+      background: var(--accent-dim);
+      border: 1px solid rgba(0, 229, 160, 0.2);
+      border-radius: 6px;
+      padding: 1.25rem 1.5rem;
+      margin: 2.5rem 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+
+    .summary-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .summary-item .s-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .summary-item .s-value {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    /* Main content */
+    main {
+      padding: 0 0 5rem;
+    }
+
+    section {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-child {
+      border-bottom: none;
+    }
+
+    .section-number {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-family: var(--mono);
+      font-size: 1rem;
+      font-weight: 500;
+      color: #fff;
+      margin-bottom: 1.25rem;
+    }
+
+    p {
+      color: #b8b8b8;
+      margin-bottom: 1rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Highlight box */
+    .highlight {
+      background: var(--surface);
+      border-left: 2px solid var(--accent);
+      border-radius: 0 4px 4px 0;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+    }
+
+    .highlight p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    /* Lists */
+    ul {
+      list-style: none;
+      margin: 0.75rem 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    ul li {
+      color: #b8b8b8;
+      padding-left: 1.25rem;
+      position: relative;
+      font-size: 14px;
+    }
+
+    ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 12px;
+      top: 2px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead {
+      background: var(--surface);
+    }
+
+    th {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 0.7rem 1rem;
+      color: #b8b8b8;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td:first-child {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    /* Code */
+    code {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 1px 6px;
+      color: var(--accent);
+    }
+
+    /* Links */
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(0, 229, 160, 0.3);
+      transition: border-color 0.15s;
+    }
+
+    a:hover {
+      border-color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+    }
+
+    footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer p {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .footer-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.3rem;
+      }
+
+      .meta {
+        gap: 1rem;
+      }
+
+      .summary {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <div class="badge">Chrome Extension</div>
+      <h1>Privacy Policy<br>DevKit – Developer Toolbox</h1>
+      <div class="meta">
+        <span>Last updated: [DATE]</span>
+        <span>Version 1.0</span>
+        <span>Applies to: DevKit Free &amp; Pro</span>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container">
+      <a href="#overview">Overview</a>
+      <a href="#collection">Data Collection</a>
+      <a href="#storage">Local Storage</a>
+      <a href="#license">License Verification</a>
+      <a href="#api-tester">API Tester</a>
+      <a href="#permissions">Permissions</a>
+      <a href="#third-party">Third Parties</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+
+      <div class="summary">
+        <div class="summary-item">
+          <span class="s-label">Data collected</span>
+          <span class="s-value">None (local only)</span>
+        </div>
+        <div class="summary-item">
+          <span class="s-label">External servers</span>
+          <span class="s-value">Gumroad (license only)</span>
+        </div>
+        <div class="summary-item">
+          <span class="s-label">Analytics</span>
+          <span class="s-value">None</span>
+        </div>
+        <div class="summary-item">
+          <span class="s-label">Account required</span>
+          <span class="s-value">No</span>
+        </div>
+      </div>
+
+      <section id="overview">
+        <div class="section-number">01</div>
+        <h2>Overview</h2>
+        <p>DevKit ("the Extension") is a Chrome browser extension that provides developer utilities including a JSON
+          formatter, Base64 encoder/decoder, JWT decoder, regex tester, timestamp converter, UUID generator, color
+          picker, and Pro features available via a one-time purchase.</p>
+        <p>This Privacy Policy explains what data the Extension processes, how it is used, and your rights as a user.
+          The short version: your data stays on your device.</p>
+      </section>
+
+      <section id="collection">
+        <div class="section-number">02</div>
+        <h2>Data Collection</h2>
+
+        <div class="highlight">
+          <p><strong>DevKit does not collect, transmit, or store any personal data on external servers.</strong></p>
+        </div>
+
+        <p>Specifically, the Extension does not:</p>
+        <ul>
+          <li>Track your browsing history or visited URLs</li>
+          <li>Read the content of web pages you visit</li>
+          <li>Send input data (JSON, tokens, strings, regex patterns, API requests) to any server operated by the
+            developer</li>
+          <li>Use analytics, crash reporting, or telemetry services of any kind</li>
+          <li>Display advertisements</li>
+          <li>Require you to create an account or provide personal information</li>
+          <li>Share any data with third parties, except as described in the License Verification section</li>
+        </ul>
+      </section>
+
+      <section id="storage">
+        <div class="section-number">03</div>
+        <h2>Local Storage</h2>
+        <p>The Extension uses Chrome's built-in <code>chrome.storage.sync</code> API to store data locally on your
+          device. This data may be synced across your Chrome profiles via your Google account as part of Chrome's
+          standard sync functionality.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Purpose</th>
+                <th>Tier</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pro license key</td>
+                <td>Verify your one-time purchase and keep Pro features unlocked across devices</td>
+                <td>Pro</td>
+              </tr>
+              <tr>
+                <td>Pro unlock status</td>
+                <td>Remember that Pro has been activated without re-verifying on every use</td>
+                <td>Pro</td>
+              </tr>
+              <tr>
+                <td>Saved snippets</td>
+                <td>Store regex patterns, strings, and UUIDs you choose to save in the Snippet Library</td>
+                <td>Pro</td>
+              </tr>
+              <tr>
+                <td>User preferences</td>
+                <td>Remember your last-used tool and display settings</td>
+                <td>Free &amp; Pro</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Chrome sync storage is governed by <a href="https://policies.google.com/privacy" target="_blank"
+            rel="noopener">Google's Privacy Policy</a>. You can clear all Extension data at any time by removing the
+          Extension from Chrome or clearing your Chrome sync data in <code>chrome://settings/syncSetup</code>.</p>
+      </section>
+
+      <section id="license">
+        <div class="section-number">04</div>
+        <h2>License Verification</h2>
+        <p>When you enter a Pro license key, the Extension sends a verification request to the Gumroad API. This request
+          contains only:</p>
+        <ul>
+          <li>Your license key (a randomly generated string with no personal identifiers)</li>
+          <li>The Extension's product ID (a fixed, public identifier)</li>
+        </ul>
+        <p>No other data is transmitted. The sole purpose of this request is to confirm the validity of your purchase.
+          Verification occurs once when you first enter your key, and periodically at startup.</p>
+        <p>The Gumroad API is operated by Gumroad, Inc. and is subject to their <a href="https://gumroad.com/privacy"
+            target="_blank" rel="noopener">Privacy Policy</a>.</p>
+      </section>
+
+      <section id="api-tester">
+        <div class="section-number">05</div>
+        <h2>API Tester (Pro Feature)</h2>
+        <p>When you use the API Tester, the Extension sends HTTP requests directly from your browser to the URL you
+          specify. These requests originate from your browser and are not routed through any intermediate server
+          operated by the developer.</p>
+        <p>You are solely responsible for the data you enter into and transmit via the API Tester. Do not use it to send
+          sensitive credentials or personal data to untrusted endpoints.</p>
+      </section>
+
+      <section id="permissions">
+        <div class="section-number">06</div>
+        <h2>Chrome Permissions</h2>
+        <p>The Extension requests the minimum permissions necessary to function:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Permission</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>storage</code></td>
+                <td>Save your license key, Pro status, snippets, and preferences locally via
+                  <code>chrome.storage.sync</code>
+                </td>
+              </tr>
+              <tr>
+                <td><code>clipboardWrite</code></td>
+                <td>Allow one-click copying of formatted output (JSON, UUIDs, encoded strings) to your clipboard</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>The Extension does <strong>not</strong> request access to your browsing history, open tabs, cookies, or web
+          page content.</p>
+      </section>
+
+      <section id="third-party">
+        <div class="section-number">07</div>
+        <h2>Third-Party Services</h2>
+        <p>The Extension interacts with one third-party service:</p>
+        <ul>
+          <li><strong>Gumroad</strong> (gumroad.com) – used exclusively for Pro license key verification. See <a
+              href="https://gumroad.com/privacy" target="_blank" rel="noopener">Gumroad's Privacy Policy</a>.</li>
+        </ul>
+        <p>No analytics platforms, advertising networks, error tracking services, or other third parties are used.</p>
+      </section>
+
+      <section id="children">
+        <div class="section-number">08</div>
+        <h2>Children's Privacy</h2>
+        <p>DevKit is a developer tool intended for use by adults and is not directed at children under the age of 13.
+          The Extension does not knowingly process any data from children.</p>
+      </section>
+
+      <section id="changes">
+        <div class="section-number">09</div>
+        <h2>Changes to This Policy</h2>
+        <p>If this Privacy Policy changes, the updated version will be published at this URL with a new "Last updated"
+          date. Significant changes will also be noted in the Extension's changelog in the Chrome Web Store.</p>
+      </section>
+
+      <section id="contact">
+        <div class="section-number">10</div>
+        <h2>Contact</h2>
+        <p>If you have questions about this Privacy Policy or the Extension's data practices, please contact:</p>
+        <ul>
+          <li><strong>Name:</strong> [Leon Hoscheidt]</li>
+          <li><strong>Email:</strong> <a href="mailto:">lh.webapps@gmail.com</a></li>
+        </ul>
+        <p style="margin-top: 1.5rem; font-size: 13px; color: var(--muted); font-style: italic;">This privacy policy is
+          written in plain language intentionally. Developer tools handle sensitive data – you deserve to know exactly
+          what happens to yours: nothing leaves your browser except a license key check to Gumroad.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><span class="footer-dot"></span>DevKit – Developer Toolbox · Chrome Extension</p>
+      <p>Last updated: [DATE] · v1.0</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
